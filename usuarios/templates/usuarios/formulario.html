@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario</title>
+    <link rel="stylesheet" href="{% static 'usuarios/styles.css' %}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Registro de Usuario</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="nombre_usuario" placeholder="Nombre de usuario" required>
+            <button type="submit">Guardar</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <h2>Usuarios guardados</h2>
+        <ul>
+            {% for u in usuarios %}
+                <li>
+                    <span>#{{ u.id }}</span>
+                    <span>{{ u.nombre_usuario }}</span>
+                </li>
+            {% empty %}
+                <li>No hay usuarios registrados.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
