@@ -32,7 +32,9 @@ Este proyecto implementa un formulario de registro de usuarios usando Django y P
 5. Ejecutar el servidor
 
 python manage.py makemigrations
+
 python manage.py migrate
+
 python manage.py runserver
 
 Abrir en el navegador:
